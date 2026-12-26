@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Fusão Óptica — Treino de Cores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CCFO.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Cabeçalho & Placar -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Simulador de Fusão Óptica</h1>
+          <span class="subtitle">Identificação de Tubos Loose &amp; Fibras</span>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill streak" title="Sequência de acertos">
+          <span class="stat-label">Sequência</span>
+          <span class="stat-value" id="stat-streak">0</span>
+        </div>
+        <div class="stat-pill" title="Acertos / Total">
+          <span class="stat-label">Acertos</span>
+          <span class="stat-value" id="stat-hits">0/0</span>
+        </div>
+        <div class="stat-pill" title="Taxa de acerto">
+          <span class="stat-label">Precisão</span>
+          <span class="stat-value" id="stat-accuracy">0%</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Controles de Norma e Tipo de Cabo -->
+    <section class="config-panel">
+      <div class="config-group">
+        <label class="config-label">Norma de Cores</label>
+        <div class="segmented-control" role="group" aria-label="Norma de Cores">
+          <button type="button" class="seg-btn active" data-standard="ABNT" id="btn-std-abnt">ABNT / Telebrás</button>
+          <button type="button" class="seg-btn" data-standard="TIA" id="btn-std-tia">TIA / EIA-598</button>
+        </div>
+      </div>
+
+      <div class="config-group">
+        <label class="config-label" for="cable-select">Configuração do Cabo</label>
+        <div class="select-wrapper">
+          <select id="cable-select">
+            <optgroup label="Cabos de Alta Capacidade (144 a 288 FO)">
+              <option value="12x12" selected>144 FO — 12 Looses × 12 Fibras</option>
+              <option value="24x6">144 FO — 24 Looses × 6 Fibras (T13-T24 com faixa)</option>
+              <option value="24x12">288 FO — 24 Looses × 12 Fibras (T13-T24 com faixa)</option>
+            </optgroup>
+            <optgroup label="Cabos Médios (36 a 96 FO)">
+              <option value="8x12">96 FO — 8 Looses × 12 Fibras</option>
+              <option value="16x6">96 FO — 16 Looses × 6 Fibras (T13-T16 com faixa)</option>
+              <option value="6x12">72 FO — 6 Looses × 12 Fibras</option>
+              <option value="12x6">72 FO — 12 Looses × 6 Fibras</option>
+              <option value="4x12">48 FO — 4 Looses × 12 Fibras</option>
+              <option value="8x6">48 FO — 8 Looses × 6 Fibras</option>
+              <option value="3x12">36 FO — 3 Looses × 12 Fibras</option>
+              <option value="6x6">36 FO — 6 Looses × 6 Fibras</option>
+            </optgroup>
+            <optgroup label="Cabos Compactos / Drop / AS (12 a 24 FO)">
+              <option value="2x12">24 FO — 2 Looses × 12 Fibras</option>
+              <option value="4x6">24 FO — 4 Looses × 6 Fibras</option>
+              <option value="6x4">24 FO — 6 Looses × 4 Fibras</option>
+              <option value="12x2">24 FO — 12 Looses × 2 Fibras (2 fibras/loose)</option>
+              <option value="6x2">12 FO — 6 Looses × 2 Fibras (2 fibras/loose)</option>
+              <option value="3x4">12 FO — 3 Looses × 4 Fibras</option>
+              <option value="2x6">12 FO — 2 Looses × 6 Fibras</option>
+              <option value="1x12">12 FO — 1 Loose × 12 Fibras</option>
+            </optgroup>
+            <optgroup label="Configuração Livre">
+              <option value="custom">Personalizado (Escolher Tubos × Fibras)...</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+
+      <div class="config-actions">
+        <button type="button" class="icon-btn" id="btn-sound" title="Alternar Efeitos Sonoros" aria-label="Som">
+          <svg id="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="icon-sound-off" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="secondary-btn" id="btn-reference">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="3" y1="9" x2="21" y2="9"></line>
+            <line x1="3" y1="15" x2="21" y2="15"></line>
+            <line x1="9" y1="9" x2="9" y2="21"></line>
+          </svg>
+          <span>Cola / Tabela</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Painel Personalizado (Oculto por padrão) -->
+    <section class="custom-builder hidden" id="custom-builder">
+      <div class="custom-builder-header">
+        <span class="custom-title">Monte sua Estrutura de Cabo</span>
+        <span class="custom-total-badge" id="custom-total-badge">Total: 24 FO</span>
+      </div>
+      <div class="custom-builder-controls">
+        <div class="custom-field">
+          <label for="custom-tubes">Qtd. de Tubos Loose (1 a 36)</label>
+          <input type="number" id="custom-tubes" min="1" max="36" value="12" />
+        </div>
+        <div class="custom-field">
+          <label for="custom-fibers">Fibras por Loose</label>
+          <select id="custom-fibers">
+            <option value="1">1 fibra por loose</option>
+            <option value="2" selected>2 fibras por loose</option>
+            <option value="4">4 fibras por loose</option>
+            <option value="6">6 fibras por loose</option>
+            <option value="8">8 fibras por loose</option>
+            <option value="12">12 fibras por loose</option>
+          </select>
+        </div>
+        <button type="button" class="primary-btn apply-custom-btn" id="btn-apply-custom">
+          Aplicar Cabo
+        </button>
+      </div>
+    </section>
+
+    <!-- Palco Principal: Sorteio do Número (Dado Óptico) -->
+    <main class="arena">
+      <div class="dice-card" id="dice-card">
+        <div class="dice-header">
+          <span class="badge-mode" id="cable-summary-badge">Cabo 144 FO (12 × 12) • ABNT</span>
+          <button type="button" class="roll-btn" id="btn-roll" title="Sortear nova fibra (Tecla Espaço)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <circle cx="8" cy="8" r="1.5" fill="currentColor"></circle>
+              <circle cx="16" cy="8" r="1.5" fill="currentColor"></circle>
+              <circle cx="8" cy="16" r="1.5" fill="currentColor"></circle>
+              <circle cx="16" cy="16" r="1.5" fill="currentColor"></circle>
+              <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+            </svg>
+            <span>Sortear Fibra</span>
+          </button>
+        </div>
+
+        <div class="target-display">
+          <span class="target-prompt">Identifique a Fibra Nº</span>
+          <div class="fiber-number-box" id="target-number-box">
+            <span class="fiber-number" id="target-number">87</span>
+          </div>
+          <div class="selection-preview">
+            <div class="preview-chip" id="preview-tube">
+              <span class="chip-dot" id="preview-tube-dot"></span>
+              <span id="preview-tube-text">1. Selecione o Tubo</span>
+            </div>
+            <span class="preview-arrow">→</span>
+            <div class="preview-chip" id="preview-fiber">
+              <span class="chip-dot" id="preview-fiber-dot"></span>
+              <span id="preview-fiber-text">2. Selecione a Fibra</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grade de Seleção: Passo 1 (Tubo Loose) e Passo 2 (Cor da Fibra) -->
+      <div class="selection-grid">
+        <!-- Passo 1: Tubo Loose -->
+        <div class="step-card" id="step-tube-card">
+          <div class="step-header">
+            <div class="step-title-group">
+              <span class="step-number">1</span>
+              <h2>Tubo Loose</h2>
+            </div>
+            <span class="step-hint" id="tube-range-hint">1 a 12</span>
+          </div>
+          <div class="color-grid" id="tube-grid"></div>
+        </div>
+
+        <!-- Passo 2: Cor da Fibra -->
+        <div class="step-card" id="step-fiber-card">
+          <div class="step-header">
+            <div class="step-title-group">
+              <span class="step-number">2</span>
+              <h2>Cor da Fibra</h2>
+            </div>
+            <span class="step-hint" id="fiber-range-hint">1 a 12</span>
+          </div>
+          <div class="color-grid" id="fiber-grid"></div>
+        </div>
+      </div>
+
+      <!-- Barra de Ação / Confirmação -->
+      <div class="action-footer">
+        <button type="button" class="primary-btn" id="btn-submit" disabled>
+          <span>Confirmar Fusão</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cartão de Feedback & Explicação Matemática -->
+      <div class="feedback-panel hidden" id="feedback-panel" role="status" aria-live="polite">
+        <div class="feedback-header">
+          <div class="feedback-status-badge" id="feedback-badge">
+            <span id="feedback-icon"></span>
+            <span id="feedback-title">Acertou!</span>
+          </div>
+          <button type="button" class="next-btn" id="btn-next">
+            <span>Próxima Fibra</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <div class="feedback-body">
+          <p class="answer-summary" id="feedback-summary"></p>
+          <div class="math-trick-box" id="math-trick-box">
+            <div class="math-trick-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              <span>Macete de Campo (Cálculo Rápido)</span>
+            </div>
+            <p class="math-trick-text" id="math-trick-text"></p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal de Referência (Cola Completa) -->
+  <div class="modal-backdrop hidden" id="reference-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-title">Tabela de Referência Rápida</h3>
+          <p class="modal-subtitle" id="modal-subtitle">Padrão ABNT / Telebrás — Cabo 144 FO (12 × 12)</p>
+        </div>
+        <button type="button" class="close-modal-btn" id="btn-close-modal" aria-label="Fechar tabela">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="table-scroll">
+          <table class="ref-table" id="ref-table">
+            <thead>
+              <tr id="ref-table-head"></tr>
+            </thead>
+            <tbody id="ref-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="CCFO.js"></script>
+</body>
+</html>
