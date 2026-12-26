@@ -1,0 +1,161 @@
+// ==========================================
+// 1. CONFIGURAÇÃO DE CREDENCIAIS E APPS
+// ==========================================
+const USUARIO_CORRETO = "Junio967";
+const SENHA_CORRETA = "34053988tt";
+
+// Lista vazia por enquanto. Quando criar novos apps, basta adicionar objetos aqui dentro:
+// Exemplo:
+// { titulo: "Calculadora", descricao: "Cálculos rápidos", categoria: "produtividade", arquivo: "calc.html" }
+const MEUS_APPS = [
+    {
+        titulo: "Treino",
+        descricao: "Aplicativo pessoal, para acompanhamento de treinos de musculação e atividades fisicas.",
+        categoria: "produtividade", // ou "projetos"
+        arquivo:"Meu treino app/Treino.html"
+    },
+  {
+        titulo: "Planner de estudos",
+        descricao:"Aplicativo pessoal, para acompanhar e organizar estudos",
+        categoria: "produtividade", // ou "projetos"
+        arquivo:"Planner de estudos/Estudos.html"
+   },
+{
+        titulo: "Treinador de código de cores de FO",
+        descricao:"Joguinho para menorizar as cores das fibras de cada tubo loose ",
+        categoria: "projetos", // ou "projetos"
+        arquivo:"Treinador de código de cores FO/CCFO.html"
+    },
+  {
+        titulo: "Visualizador SVG de tecnologia de fibra",
+        descricao:"App para visualizar topoligias e tecnologia em fibra óptica ",
+        categoria: "projetos", // ou "projetos"
+        arquivo:"redes_opticas_hfc/Topologias.html"
+    },
+    {
+        titulo: "Simula concursos",
+        descricao:"App para simular e gerar simulados para concursos ",
+        categoria: "produtividade", // ou "projetos"
+        arquivo:"Simula concursos/Simula.html"
+    },
+];
+
+// ==========================================
+// 2. REFERÊNCIAS AOS ELEMENTOS DA TELA
+// ==========================================
+const loginScreen = document.getElementById("login-screen");
+const dashboardScreen = document.getElementById("dashboard-screen");
+const inputUser = document.getElementById("username");
+const inputPass = document.getElementById("password");
+const errorMsg = document.getElementById("error-msg");
+const btnLogin = document.getElementById("btn-login");
+const btnLogout = document.getElementById("btn-logout");
+const tabButtons = document.querySelectorAll(".tab-btn");
+const tituloAba = document.getElementById("titulo-aba");
+const appsContainer = document.getElementById("apps-container");
+
+// ==========================================
+// 3. LÓGICA DE AUTENTICAÇÃO
+// ==========================================
+function verificarLogin() {
+    const userDigitado = inputUser.value.trim();
+    const passDigitada = inputPass.value.trim();
+
+    if (userDigitado === USUARIO_CORRETO && passDigitada === SENHA_CORRETA) {
+        sessionStorage.setItem("logado", "true");
+        errorMsg.style.display = "none";
+        mostrarPainel();
+    } else {
+        errorMsg.style.display = "block";
+    }
+}
+
+function mostrarPainel() {
+    loginScreen.style.display = "none";
+    dashboardScreen.style.display = "flex";
+    renderizarApps("todos");
+}
+
+function fazerLogout() {
+    sessionStorage.removeItem("logado");
+    inputUser.value = "";
+    inputPass.value = "";
+    dashboardScreen.style.display = "none";
+    loginScreen.style.display = "flex";
+}
+
+// ==========================================
+// 4. CONTROLE DE ABAS E RENDERIZAÇÃO
+// ==========================================
+function renderizarApps(categoriaSelecionada) {
+    // Filtra os apps conforme a aba clicada
+    const appsFiltrados = categoriaSelecionada === "todos"
+        ? MEUS_APPS
+        : MEUS_APPS.filter(app => app.categoria === categoriaSelecionada);
+
+    // Se a lista estiver vazia, exibe a mensagem de estado vazio
+    if (appsFiltrados.length === 0) {
+        appsContainer.innerHTML = `
+            <div class="empty-state">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <h3>Nenhum aplicativo aqui ainda</h3>
+                <p>Quando criarmos seus utilitários, eles aparecerão nesta aba.</p>
+            </div>
+        `;
+        return;
+    }
+
+    // Se houver apps cadastrados no array MEUS_APPS, cria os cartões na tela
+    const grade = document.createElement("div");
+    grade.className = "apps-grid";
+
+    appsFiltrados.forEach(app => {
+        const card = document.createElement("div");
+        card.className = "app-card";
+        card.innerHTML = `
+            <div>
+                <h3>${app.titulo}</h3>
+                <p>${app.descricao}</p>
+            </div>
+            <a href="${app.arquivo}" class="app-link">Abrir Aplicativo</a>
+        `;
+        grade.appendChild(card);
+    });
+
+    appsContainer.innerHTML = "";
+    appsContainer.appendChild(grade);
+}
+
+// ==========================================
+// 5. EVENTOS DE CLIQUE E TECLADO
+// ==========================================
+btnLogin.addEventListener("click", verificarLogin);
+btnLogout.addEventListener("click", fazerLogout);
+
+inputPass.addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+        verificarLogin();
+    }
+});
+
+tabButtons.forEach(botao => {
+    botao.addEventListener("click", function() {
+        // Remove a classe ativa de todas as abas e aplica na aba clicada
+        tabButtons.forEach(btn => btn.classList.remove("active"));
+        this.classList.add("active");
+
+        // Atualiza o título e o conteúdo da aba
+        const categoria = this.getAttribute("data-categoria");
+        tituloAba.textContent = this.textContent;
+        renderizarApps(categoria);
+    });
+});
+
+// Verifica se já existe uma sessão ativa ao abrir a página
+window.addEventListener("DOMContentLoaded", function() {
+    if (sessionStorage.getItem("logado") === "true") {
+        mostrarPainel();
+    }
+});
