@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Topologias e Tecnologias de Redes Ópticas e HFC</title>
+  <link rel="stylesheet" href="Topologias.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <div class="header-titles">
+        <span class="badge-tag">ARQUITETURA ÓPTICA & HÍBRIDA</span>
+        <h1>Topologias e Tecnologias de Fibra Óptica e HFC</h1>
+        <p class="subtitle">
+          Clique em qualquer topologia ou tecnologia para ampliar o diagrama na tela e visualizar os detalhes técnicos logo abaixo.
+        </p>
+      </div>
+
+      <nav class="tabs-nav" aria-label="Navegação principal">
+        <button class="tab-btn active" data-tab="topologias">Topologias de Rede</button>
+        <button class="tab-btn" data-tab="tecnologias">Tecnologias & Caminhos</button>
+        <button class="tab-btn" data-tab="comparativo">Comparativo Técnico</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ABA 1: TOPOLOGIAS -->
+    <section id="tab-topologias" class="tab-panel active">
+      <div class="legend-bar">
+        <div class="legend-item"><span class="dot optical"></span> Fibra Óptica (Sinal Luminoso)</div>
+        <div class="legend-item"><span class="dot coaxial"></span> Cabo Coaxial RF (HFC)</div>
+        <div class="legend-item"><span class="dot active-node"></span> Equipamento Ativo</div>
+        <div class="legend-item"><span class="dot passive-node"></span> Elemento Passivo</div>
+      </div>
+
+      <div id="grid-topologias" class="cards-grid"></div>
+    </section>
+
+    <!-- ABA 2: TECNOLOGIAS E CAMINHOS -->
+    <section id="tab-tecnologias" class="tab-panel">
+      <div class="legend-bar">
+        <div class="legend-item"><span class="dot optical"></span> Trecho 100% Óptico</div>
+        <div class="legend-item"><span class="dot coaxial"></span> Trecho Coaxial / Elétrico</div>
+        <div class="legend-item"><span>💡 Clique nos nós dentro do diagrama ampliado para inspecionar cada etapa</span></div>
+      </div>
+
+      <div id="grid-tecnologias" class="cards-grid"></div>
+    </section>
+
+    <!-- ABA 3: COMPARATIVO TÉCNICO -->
+    <section id="tab-comparativo" class="tab-panel">
+            <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">Todas</button>
+        <button class="filter-btn" data-filter="pon">PON (GPON / XGS-PON)</button>
+        <button class="filter-btn" data-filter="p2p">P2P / Metro</button>
+        <button class="filter-btn" data-filter="dwdm">DWDM / OTN</button>
+        <button class="filter-btn" data-filter="ptn">PTN / MPLS-TP</button>
+        <button class="filter-btn" data-filter="hfc">HFC / DOCSIS</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="tech-table">
+          <thead>
+            <tr>
+              <th>Tecnologia</th>
+              <th>Topologia</th>
+              <th>Meio Físico</th>
+              <th>Divisão / Acesso</th>
+              <th>Taxa Típica</th>
+              <th>Alcance</th>
+              <th>Aplicação Principal</th>
+            </tr>
+          </thead>
+          <tbody id="comparativo-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="Topologias.js"></script>
+</body>
+</html>
