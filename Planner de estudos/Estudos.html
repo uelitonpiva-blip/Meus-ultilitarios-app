@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planner de Estudos (6º Ano ao 3º EM)</title>
+  <link rel="stylesheet" href="Estudos.css" />
+</head>
+<body class="dark">
+  <div class="app-container">
+    <!-- Cabeçalho -->
+    <header class="header">
+      <div class="header-title">
+        <h1>📚 Planner de Estudos (6º Ano → 3º EM)</h1>
+        <p>Trilha progressiva, plano por matéria, calendário, rotina de 2h e foco diário</p>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" type="button" class="btn btn-outline" title="Alternar tema">🌓 Tema</button>
+      </div>
+    </header>
+
+    <!-- Painel de Resumo e Pomodoro -->
+    <section class="dashboard-grid">
+      <div class="card stat-card">
+        <h3>🎯 Progresso Geral (6º Ano ao 3º EM)</h3>
+        <div class="progress-wrapper">
+          <div class="progress-info">
+            <span id="overallPercent">0%</span>
+            <span id="overallCount">0/0 tópicos concluídos</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div id="overallBar" class="progress-bar-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+        <div id="stageMiniBars" class="mini-bars"></div>
+      </div>
+
+      <div class="card pomodoro-card">
+        <h3>⏱️ Timer Pomodoro</h3>
+        <div class="pomodoro-modes">
+          <button type="button" class="mode-btn active" data-minutes="25" data-mode="focus">Foco (25m)</button>
+          <button type="button" class="mode-btn" data-minutes="5" data-mode="short">Pausa (5m)</button>
+          <button type="button" class="mode-btn" data-minutes="15" data-mode="long">Descanso (15m)</button>
+        </div>
+        <div id="timerDisplay" class="timer-display">25:00</div>
+        <div class="timer-controls">
+          <button id="startTimerBtn" type="button" class="btn btn-primary">▶️ Iniciar</button>
+          <button id="pauseTimerBtn" type="button" class="btn btn-outline">⏸️ Pausar</button>
+          <button id="resetTimerBtn" type="button" class="btn btn-outline">🔄 Resetar</button>
+        </div>
+        <p class="pomodoro-stats">Sessões concluídas hoje: <strong id="pomodoroCount">0</strong></p>
+      </div>
+    </section>
+
+    <!-- Navegação por Abas -->
+    <nav class="tabs">
+      <button type="button" class="tab-btn active" data-tab="trilha">📖 Trilha (6º ao 3º EM)</button>
+      <button type="button" class="tab-btn" data-tab="calendario">🗓️ Calendário</button>
+      <button type="button" class="tab-btn" data-tab="plano">🎓 Plano por Matéria</button>
+      <button type="button" class="tab-btn" data-tab="tarefas">✅ Tarefas</button>
+      <button type="button" class="tab-btn" data-tab="rotina">🕒 Rotina (2h/dia)</button>
+    </nav>
+
+    <!-- ABA 1: TRILHA DE ESTUDOS -->
+    <main id="tab-trilha" class="tab-content active">
+      <div class="section-toolbar">
+        <div class="filters">
+          <select id="filterStage" class="input-select">
+            <option value="all">Todas as Etapas</option>
+            <option value="Fundamental II (6º ao 9º Ano)">Fundamental II (6º ao 9º Ano)</option>
+            <option value="Ensino Médio (1º ao 3º EM)">Ensino Médio (1º ao 3º EM)</option>
+          </select>
+
+          <select id="filterGrade" class="input-select">
+            <option value="all">Todos os Anos</option>
+          </select>
+
+          <select id="filterSubject" class="input-select">
+            <option value="all">Todas as Matérias</option>
+          </select>
+        </div>
+        <button id="openAddTopicBtn" type="button" class="btn btn-primary">+ Novo Tópico</button>
+      </div>
+
+      <div id="addTopicForm" class="card form-box hidden">
+        <h4>Adicionar Novo Conteúdo à Trilha</h4>
+        <div class="form-row">
+          <select id="newTopicStage" class="input-select">
+            <option value="Fundamental II (6º ao 9º Ano)">Fundamental II (6º ao 9º Ano)</option>
+            <option value="Ensino Médio (1º ao 3º EM)">Ensino Médio (1º ao 3º EM)</option>
+          </select>
+          <select id="newTopicGrade" class="input-select">
+            <option value="6º Ano">6º Ano</option>
+            <option value="7º Ano">7º Ano</option>
+            <option value="8º Ano">8º Ano</option>
+            <option value="9º Ano">9º Ano</option>
+            <option value="1º Ano EM">1º Ano EM</option>
+            <option value="2º Ano EM">2º Ano EM</option>
+            <option value="3º Ano EM">3º Ano EM</option>
+          </select>
+          <select id="newTopicSubject" class="input-select"></select>
+          <input type="text" id="newTopicTitle" class="input-text" placeholder="Nome do assunto..." />
+          <input type="text" id="newTopicDesc" class="input-text" placeholder="Descrição ou meta (opcional)" />
+          <button id="saveTopicBtn" type="button" class="btn btn-primary">Salvar</button>
+          <button id="cancelTopicBtn" type="button" class="btn btn-outline">Cancelar</button>
+        </div>
+      </div>
+
+      <div id="topicsContainer" class="blocks-wrapper"></div>
+    </main>
+
+    <!-- ABA 2: CALENDÁRIO -->
+    <section id="tab-calendario" class="tab-content">
+      <div class="card">
+        <div class="calendar-topbar">
+          <h3 id="calendarMonthLabel">🗓️ Calendário</h3>
+          <div class="calendar-nav">
+            <button id="prevMonthBtn" type="button" class="btn btn-outline btn-sm">◀ Mês anterior</button>
+            <button id="todayMonthBtn" type="button" class="btn btn-outline btn-sm">Hoje</button>
+            <button id="nextMonthBtn" type="button" class="btn btn-outline btn-sm">Próximo mês ▶</button>
+          </div>
+        </div>
+        <p class="subtitle">Toque em qualquer dia para marcar estudo, adicionar blocos da rotina ou salvar anotações.</p>
+
+        <div class="calendar-layout">
+          <div>
+            <div class="calendar-weekdays">
+              <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+            </div>
+            <div id="calendarDaysGrid" class="calendar-days-grid"></div>
+          </div>
+
+          <div class="calendar-day-panel">
+            <h4 id="selectedDayTitle">Selecione um dia</h4>
+            <label class="checkbox-label" style="margin-bottom: 10px;">
+              <input type="checkbox" id="dayStudiedCheckbox" />
+              <span>Marcar dia como estudado</span>
+            </label>
+            <textarea id="dayNoteInput" rows="6" placeholder="Toque nos blocos abaixo ou use 'Inserir rotina de 2h'..."></textarea>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
+              <button id="fillRoutineBtn" type="button" class="btn btn-outline btn-sm">🕒 Inserir rotina de 2h</button>
+              <button id="clearDayNoteBtn" type="button" class="btn btn-outline btn-sm">🧹 Limpar</button>
+              <button id="saveDayNoteBtn" type="button" class="btn btn-primary btn-sm" style="flex: 1;">Salvar anotação do dia</button>
+            </div>
+            <div id="calendarRoutinePreview" class="calendar-routine-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: PLANO DE ESTUDOS POR MATÉRIA -->
+    <section id="tab-plano" class="tab-content">
+      <div class="card">
+        <h3>🎓 Plano de Estudos por Matéria</h3>
+        <p class="subtitle">Veja a direção de cada disciplina do 6º ano ao 3º ano do Ensino Médio, acompanhe seu avanço e personalize sua meta.</p>
+        <div id="studyPlanContainer" class="plan-grid"></div>
+      </div>
+    </section>
+
+    <!-- ABA 4: TAREFAS DIÁRIAS -->
+    <section id="tab-tarefas" class="tab-content">
+      <div class="card">
+        <h3>📝 Nova Tarefa ou Lista de Exercícios</h3>
+        <div class="form-row">
+          <input type="text" id="taskInput" class="input-text" placeholder="Ex: Resolver 10 exercícios de regra de três..." />
+          <select id="taskSubject" class="input-select"></select>
+          <select id="taskPriority" class="input-select">
+            <option value="alta">🔴 Alta</option>
+            <option value="media" selected>🟡 Média</option>
+            <option value="baixa">🟢 Baixa</option>
+          </select>
+          <button id="addTaskBtn" type="button" class="btn btn-primary">Adicionar</button>
+        </div>
+      </div>
+
+      <div class="tasks-list-wrapper">
+        <div class="tasks-header">
+          <h4>Suas Tarefas</h4>
+          <button id="clearDoneTasksBtn" type="button" class="btn btn-outline btn-sm">Limpar Concluídas</button>
+        </div>
+        <ul id="taskList" class="task-list"></ul>
+      </div>
+    </section>
+
+    <!-- ABA 5: ROTINA DE 2 HORAS -->
+    <section id="tab-rotina" class="tab-content">
+      <div class="card">
+        <h3>🕒 Rotina Diária de Estudos (2 Horas / 120 Minutos)</h3>
+        <p class="subtitle">Estrutura sugerida de 2h por dia dividida em blocos curtos para manter o foco sem cansar. Edite qualquer etapa e ela fica salva.</p>
+        <div id="routine2hContainer" class="routine-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="Estudos.js"></script>
+</body>
+</html>
