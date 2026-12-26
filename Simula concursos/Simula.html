@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SimulaConcursos — Simulador de Provas</title>
+  <link rel="stylesheet" href="Simula.css" />
+</head>
+<body class="app-body">
+
+  <!-- Toast / Notificações -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Modal de Confirmação Customizado -->
+  <div id="confirm-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 id="confirm-title" class="modal-title">Confirmar ação</h3>
+      <p id="confirm-message" class="modal-message"></p>
+      <div class="modal-actions">
+        <button id="confirm-cancel" class="btn btn-secondary" type="button">Cancelar</button>
+        <button id="confirm-ok" class="btn btn-danger" type="button">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabeçalho -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>SimulaConcursos</h1>
+          <p>Treino para provas • JSON local + navegador</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="theme-toggle" title="Alternar tema claro/escuro" class="icon-btn" type="button">
+          <svg id="icon-sun" class="icon-sun" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg id="icon-moon" class="icon-moon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navegação Desktop/Tablet -->
+    <nav class="desktop-nav">
+      <div class="container desktop-nav-inner">
+        <button data-tab="inicio" class="nav-btn tab-active" type="button">
+          <span>Início / Novo Simulado</span>
+        </button>
+        <button data-tab="simulado" class="nav-btn" type="button">
+          <span>Simulado</span>
+          <span id="nav-active-badge" class="badge-live hidden">EM ANDAMENTO</span>
+        </button>
+        <button data-tab="banco" class="nav-btn" type="button">
+          <span>Banco de Questões</span>
+          <span id="nav-count-badge" class="badge-count">0</span>
+        </button>
+        <button data-tab="desempenho" class="nav-btn" type="button">
+          <span>Desempenho</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="container main-content">
+
+    <!-- ABA 1: INÍCIO / NOVO SIMULADO -->
+    <section id="tab-inicio" class="tab-panel stack-lg">
+      <div class="hero-banner">
+        <div class="hero-content">
+          <span class="hero-pill">📂 Fonte inicial: dados/questoes.json</span>
+          <h2>Monte seu simulado em segundos</h2>
+          <p>
+            Filtre por banca, matéria e tipo de questão. As questões iniciais vêm do ficheiro <code>dados/questoes.json</code> no teu projeto, e podes adicionar novas questões manualmente na aba <strong>Banco de Questões</strong>.
+          </p>
+        </div>
+        <div class="hero-glow" aria-hidden="true"></div>
+      </div>
+
+      <!-- Cards rápidos de status -->
+      <div class="kpi-grid">
+        <div class="card kpi-card">
+          <p class="kpi-label">No Banco</p>
+          <p id="stat-home-total-q" class="kpi-value">0</p>
+        </div>
+        <div class="card kpi-card">
+          <p class="kpi-label">Respondidas</p>
+          <p id="stat-home-answered" class="kpi-value">0</p>
+        </div>
+        <div class="card kpi-card">
+          <p class="kpi-label">Taxa de Acerto</p>
+          <p id="stat-home-acc" class="kpi-value text-success">0%</p>
+        </div>
+        <div class="card kpi-card">
+          <p class="kpi-label">Para Revisar (Erradas)</p>
+          <p id="stat-home-missed" class="kpi-value text-danger">0</p>
+        </div>
+      </div>
+
+      <!-- Configuração do Simulado -->
+      <div class="card card-lg">
+        <div class="section-header">
+          <h3>Configurar Novo Simulado</h3>
+          <span id="available-match-badge" class="pill-info">0 questões disponíveis</span>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="field">
+            <label for="cfg-banca">Banca</label>
+            <select id="cfg-banca" class="input">
+              <option value="TODAS">Todas as bancas</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="cfg-materia">Matéria</label>
+            <select id="cfg-materia" class="input">
+              <option value="TODAS">Todas as matérias</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="cfg-tipo">Tipo de Questão</label>
+            <select id="cfg-tipo" class="input">
+              <option value="TODAS">Todas (Múltipla Escolha + C/E)</option>
+              <option value="multipla">Múltipla Escolha (A–E)</option>
+              <option value="certo_errado">Certo / Errado</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="cfg-qtd">Quantidade de Questões</label>
+            <input id="cfg-qtd" type="number" min="1" max="200" value="10" class="input" />
+          </div>
+
+          <div class="field">
+            <label for="cfg-timer">Cronómetro (minutos, 0 = livre)</label>
+            <input id="cfg-timer" type="number" min="0" max="300" value="20" class="input" />
+          </div>
+
+          <div class="field checks-col">
+            <label class="checkbox-label">
+              <input id="cfg-immediate" type="checkbox" checked />
+              <span>Mostrar comentário na hora</span>
+            </label>
+            <label class="checkbox-label">
+              <input id="cfg-only-missed" type="checkbox" />
+              <span>Apenas questões que já errei</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="actions-row mt-lg">
+          <button id="btn-start-quiz" class="btn btn-primary btn-lg" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            Iniciar Simulado
+          </button>
+          <button id="btn-quick-retry-missed" class="btn btn-danger-soft" type="button">
+            Refazer Questões Erradas
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: SIMULADO ATIVO / RESULTADO -->
+    <section id="tab-simulado" class="tab-panel hidden stack-md">
+      <!-- Estado vazio -->
+      <div id="quiz-empty-state" class="card empty-state">
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+          </svg>
+        </div>
+        <h3>Nenhum simulado em andamento</h3>
+        <p>Configure e inicie um novo simulado no separador Início.</p>
+        <button data-goto="inicio" class="btn btn-primary" type="button">Ir para Início</button>
+      </div>
+
+      <!-- Simulado em andamento -->
+      <div id="quiz-active-container" class="hidden stack-md">
+        <!-- Barra superior de progresso e timer -->
+        <div class="card quiz-toolbar">
+          <div class="quiz-toolbar-top">
+            <div class="quiz-progress-meta">
+              <span id="quiz-progress-label" class="quiz-step">Questão 1 de 10</span>
+              <span id="quiz-answered-label" class="muted">0 respondidas</span>
+            </div>
+            <div class="quiz-toolbar-right">
+              <div id="quiz-timer-box" class="timer-box hidden">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span id="quiz-timer-text">00:00</span>
+              </div>
+              <button id="btn-toggle-immediate-mode" class="btn btn-secondary btn-sm" type="button">
+                Gabarito: Imediato
+              </button>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div id="quiz-progress-bar" class="progress-fill" style="width: 10%;"></div>
+          </div>
+        </div>
+
+        <!-- Cartão da Questão -->
+        <div class="card card-lg question-card">
+          <div class="question-meta">
+            <div class="tags-row">
+              <span id="q-tag-banca" class="tag tag-brand">FGV</span>
+              <span id="q-tag-materia" class="tag tag-neutral">Português</span>
+              <span id="q-tag-ano" class="tag tag-muted">2026</span>
+              <span id="q-tag-exemplo" class="tag tag-amber">Exemplo</span>
+            </div>
+
+            <button id="btn-flag-question" class="flag-btn" type="button">
+              <svg id="flag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/>
+              </svg>
+              <span id="flag-text">Marcar para revisar</span>
+            </button>
+          </div>
+
+          <div id="q-enunciado" class="question-statement"></div>
+
+          <!-- Alternativas -->
+          <div id="q-options" class="options-list"></div>
+
+          <!-- Comentário / Justificativa -->
+          <div id="q-explanation-box" class="explanation-box hidden">
+            <div class="explanation-status">
+              <span id="q-explanation-status"></span>
+            </div>
+            <p id="q-explanation-text" class="explanation-text"></p>
+          </div>
+        </div>
+
+        <!-- Botões de Navegação da Questão -->
+        <div class="quiz-nav-row">
+          <button id="btn-prev-q" class="btn btn-secondary" type="button">← Anterior</button>
+          <button id="btn-finish-quiz" class="btn btn-success" type="button">Finalizar Simulado</button>
+          <button id="btn-next-q" class="btn btn-primary" type="button">Próxima →</button>
+        </div>
+
+        <!-- Grade de Navegação Rápida -->
+        <div class="card">
+          <div class="grid-header">
+            <span class="grid-title">Navegação rápida</span>
+            <div class="grid-legend">
+              <span><i class="dot dot-current"></i> Atual</span>
+              <span><i class="dot dot-answered"></i> Respondida</span>
+              <span><i class="dot dot-flag"></i> Revisar</span>
+            </div>
+          </div>
+          <div id="quiz-grid" class="quiz-grid"></div>
+        </div>
+      </div>
+
+      <!-- Resultado Final do Simulado -->
+      <div id="quiz-result-container" class="hidden stack-md">
+        <div class="card card-lg result-summary">
+          <h2>Simulado Finalizado!</h2>
+          <p id="res-subtitle" class="muted"></p>
+          <div class="result-stats">
+            <div class="result-box result-ok">
+              <p>Acertos</p>
+              <p id="res-correct" class="result-num">0</p>
+            </div>
+            <div class="result-box result-err">
+              <p>Erros</p>
+              <p id="res-wrong" class="result-num">0</p>
+            </div>
+            <div class="result-box result-pct">
+              <p>Nota</p>
+              <p id="res-pct" class="result-num">0%</p>
+            </div>
+          </div>
+          <div class="actions-row centered mt-md">
+            <button data-goto="inicio" class="btn btn-primary" type="button">Novo Simulado</button>
+            <button data-goto="desempenho" class="btn btn-secondary" type="button">Ver Desempenho</button>
+          </div>
+        </div>
+
+        <div class="card card-lg stack-md">
+          <h3>Gabarito Comentado</h3>
+          <div id="res-review-list" class="stack-md"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: BANCO DE QUESTÕES -->
+    <section id="tab-banco" class="tab-panel hidden stack-lg">
+      <div class="section-header">
+        <div>
+          <h2>Banco de Questões</h2>
+          <p class="muted">Adicione questões manualmente ou edite <code>dados/questoes.json</code> no Acode.</p>
+        </div>
+        <button id="btn-toggle-add-question" class="btn btn-primary" type="button">
+          + Adicionar Questão
+        </button>
+      </div>
+
+      <!-- Formulário Adicionar / Editar (fechado por padrão) -->
+      <div id="question-form-panel" class="card card-lg stack-md hidden">
+        <div class="section-header">
+          <h3 id="form-q-title">Adicionar Nova Questão</h3>
+          <button id="btn-cancel-edit" class="link-danger hidden" type="button">Cancelar edição</button>
+        </div>
+
+        <form id="question-form" class="stack-md">
+          <input type="hidden" id="f-id" />
+          <div class="form-grid-4">
+            <div class="field">
+              <label for="f-banca">Banca *</label>
+              <input id="f-banca" required placeholder="Ex: FGV, Cebraspe" class="input" />
+            </div>
+            <div class="field">
+              <label for="f-materia">Matéria *</label>
+              <input id="f-materia" required placeholder="Ex: Língua Portuguesa" class="input" />
+            </div>
+            <div class="field">
+              <label for="f-ano">Ano</label>
+              <input id="f-ano" type="number" value="2026" class="input" />
+            </div>
+            <div class="field">
+              <label for="f-tipo">Tipo *</label>
+              <select id="f-tipo" class="input">
+                <option value="multipla">Múltipla Escolha (A–E)</option>
+                <option value="certo_errado">Certo / Errado</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-enunciado">Enunciado *</label>
+            <textarea id="f-enunciado" required rows="3" placeholder="Cola aqui o enunciado da questão..." class="input"></textarea>
+          </div>
+
+          <div id="f-options-container" class="form-grid-2">
+            <div class="field">
+              <label for="f-opt-A">Alternativa A *</label>
+              <input id="f-opt-A" class="input" />
+            </div>
+            <div class="field">
+              <label for="f-opt-B">Alternativa B *</label>
+              <input id="f-opt-B" class="input" />
+            </div>
+            <div class="field">
+              <label for="f-opt-C">Alternativa C *</label>
+              <input id="f-opt-C" class="input" />
+            </div>
+            <div class="field">
+              <label for="f-opt-D">Alternativa D *</label>
+              <input id="f-opt-D" class="input" />
+            </div>
+            <div class="field span-2">
+              <label for="f-opt-E">Alternativa E (opcional se 4 alternativas)</label>
+              <input id="f-opt-E" class="input" />
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="f-gabarito">Gabarito *</label>
+              <select id="f-gabarito" class="input input-bold"></select>
+            </div>
+            <div class="field span-2 checks-bottom">
+              <label class="checkbox-label">
+                <input id="f-exemplo" type="checkbox" />
+                <span>Marcar como "Exemplo"</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-comentario">Comentário / Justificativa</label>
+            <textarea id="f-comentario" rows="2" placeholder="Explica o motivo do gabarito..." class="input"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Salvar Questão</button>
+        </form>
+      </div>
+
+      <!-- Lista de Questões -->
+      <div class="card card-lg stack-md">
+        <div class="section-header">
+          <h3>Questões Cadastradas</h3>
+          <input id="bank-search" type="search" placeholder="Pesquisar por enunciado, banca ou matéria..." class="input search-input" />
+        </div>
+        <div id="bank-list" class="stack-sm"></div>
+      </div>
+    </section>
+
+    <!-- ABA 4: DESEMPENHO -->
+    <section id="tab-desempenho" class="tab-panel hidden stack-lg">
+      <div class="section-header">
+        <div>
+          <h2>Painel de Desempenho</h2>
+          <p class="muted">Estatísticas guardadas automaticamente neste dispositivo.</p>
+        </div>
+        <button id="btn-clear-stats" class="btn btn-danger-soft btn-sm" type="button">Zerar Estatísticas</button>
+      </div>
+
+      <!-- KPIs -->
+      <div class="kpi-grid">
+        <div class="card kpi-card">
+          <p class="kpi-label">Total Respondidas</p>
+          <p id="perf-total" class="kpi-value">0</p>
+        </div>
+        <div class="card kpi-card">
+          <p class="kpi-label">Acertos</p>
+          <p id="perf-correct" class="kpi-value text-success">0</p>
+        </div>
+        <div class="card kpi-card">
+          <p class="kpi-label">Erros</p>
+          <p id="perf-wrong" class="kpi-value text-danger">0</p>
+        </div>
+        <div class="card kpi-card">
+          <p class="kpi-label">Aproveitamento</p>
+          <p id="perf-acc" class="kpi-value text-brand">0%</p>
+        </div>
+      </div>
+
+      <!-- Quebra por Matéria e Banca -->
+      <div class="form-grid-2">
+        <div class="card stack-sm">
+          <h3>Desempenho por Matéria</h3>
+          <div id="perf-by-materia" class="stack-sm"></div>
+        </div>
+        <div class="card stack-sm">
+          <h3>Desempenho por Banca</h3>
+          <div id="perf-by-banca" class="stack-sm"></div>
+        </div>
+      </div>
+
+      <!-- Questões Erradas -->
+      <div class="card stack-sm">
+        <div class="section-header">
+          <h3>Questões Erradas Recentemente</h3>
+          <button id="btn-perf-retry-missed" class="btn btn-danger btn-sm" type="button">Refazer Todas</button>
+        </div>
+        <div id="perf-missed-list" class="stack-xs"></div>
+      </div>
+
+      <!-- Histórico -->
+      <div class="card stack-sm">
+        <h3>Histórico de Simulados</h3>
+        <div id="perf-history-list" class="stack-xs"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Navegação Mobile Inferior -->
+  <nav class="mobile-nav">
+    <div class="mobile-nav-inner">
+      <button data-tab="inicio" class="nav-btn-mobile active" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Início
+      </button>
+      <button data-tab="simulado" class="nav-btn-mobile" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        Simulado
+      </button>
+      <button data-tab="banco" class="nav-btn-mobile" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
+        Banco
+      </button>
+      <button data-tab="desempenho" class="nav-btn-mobile" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        Desempenho
+      </button>
+    </div>
+  </nav>
+
+  <script src="Simula.js"></script>
+</body>
+</html>
