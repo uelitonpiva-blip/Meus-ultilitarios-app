@@ -28,10 +28,32 @@ body {
 /* --- TELA DE LOGIN --- */
 #login-screen {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 0;
     min-height: 100vh;
-    padding: 20px;
+    padding: 16px 20px;
+}
+
+.hub-brand {
+    text-align: center;
+    margin: 0 0 28px 0; /* sobe e afasta da caixa de login */
+    position: relative;
+    z-index: 2;
+}
+
+.hub-brand-title {
+    display: inline-block;
+    padding: 10px 24px;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(88, 28, 135, 0.55));
+    border: 1px solid rgba(167, 139, 250, 0.45);
+    border-radius: 999px;
+    color: #f5f3ff;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.24);
 }
 
 .login-box {
@@ -94,6 +116,32 @@ body {
 
 .input-group input:focus {
     border-color: var(--primary);
+}
+
+.input-group .campo-senha {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.input-group .campo-senha input {
+    width: 100%;
+    padding-right: 76px;
+    box-sizing: border-box;
+}
+
+#toggle-password {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 6px 10px;
+    background: transparent;
+    border: 0;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    cursor: pointer;
 }
 
 .btn {
@@ -266,30 +314,3 @@ main h2 {
     from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: translateY(0); }
 }
-
-.input-group .campo-senha {
-  position: relative;
-  display: flex;
-  align-items: center;
-  width: 100%;
-}
-
-.input-group .campo-senha input {
-  width: 100%;
-  padding-right: 76px;
-  box-sizing: border-box;
-}
-
-#toggle-password {
-  position: absolute;
-  right: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-  padding: 6px 10px;
-  background: transparent;
-  border: 0;
-  color: inherit;
-  font-size: 0.85rem;
-  cursor: pointer;
-}
-
