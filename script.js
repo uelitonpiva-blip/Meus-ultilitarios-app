@@ -153,6 +153,23 @@ tabButtons.forEach(botao => {
     });
 });
 
+const passwordInput = document.getElementById("password");
+const togglePasswordBtn = document.getElementById("toggle-password");
+
+if (passwordInput && togglePasswordBtn) {
+  togglePasswordBtn.addEventListener("click", () => {
+    const estaOculta = passwordInput.type === "password";
+
+    passwordInput.type = estaOculta ? "text" : "password";
+    togglePasswordBtn.textContent = estaOculta ? "Ocultar" : "Mostrar";
+    togglePasswordBtn.setAttribute("aria-pressed", String(estaOculta));
+    togglePasswordBtn.setAttribute(
+      "aria-label",
+      estaOculta ? "Ocultar senha" : "Mostrar senha"
+    );
+  });
+}
+
 // Verifica se já existe uma sessão ativa ao abrir a página
 window.addEventListener("DOMContentLoaded", function() {
     if (sessionStorage.getItem("logado") === "true") {

@@ -266,3 +266,30 @@ main h2 {
     from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: translateY(0); }
 }
+
+.input-group .campo-senha {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.input-group .campo-senha input {
+  width: 100%;
+  padding-right: 76px;
+  box-sizing: border-box;
+}
+
+#toggle-password {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 6px 10px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
