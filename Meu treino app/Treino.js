@@ -807,7 +807,7 @@ const DEFAULT_ROUTINES = [
     name: 'Calistenia + Corrida (Retorno 15–30d)',
     alwaysActive: true,
     isBuiltIn: true,
-    goalFocus: 'Condicionamento',
+    goalFocus: 'Reabilitação',
     muscleFocus: 'Corpo todo',
     days: WORKOUT_DATA.calistenia_corrida_retorno,
     fromCode: true
