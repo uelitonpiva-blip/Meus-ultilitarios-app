@@ -607,7 +607,7 @@ const WORKOUT_DATA = {
       exercises: [
         { id: "rh_d4_e1", name: "Cadeira Extensora", sets: 3, reps: "12–15", focus: true, video: "videos/cadeira_extensora.mp4", tip: "Descanso 75s; pausa curta no topo." },
         { id: "rh_d4_e2", name: "Supino na Máquina ou Cross-over", sets: 3, reps: "10–12", focus: false, video: "videos/crucifixo_invertido_maquina.mp4", tip: "Descanso 75–90s; amplitude confortável." },
-        { id: "rh_d4_e3", name: "Puxada Triângulo", sets: 3, reps: "10–12", focus: false, video: "videos/puxada_alta.mp4", tip: "Descanso 90s; controle na volta." },
+        { id: "rh_d4_e3", name: "Puxada Triângulo", sets: 3, reps: "10–12", focus: false, video: "videos/puxada_alta_triangulo.mp4", tip: "Descanso 90s; controle na volta." },
         { id: "rh_d4_e4", name: "Cadeira Abdutora", sets: 3, reps: "12–15", focus: false, video: "videos/cadeira_abdutora.mp4", tip: "Descanso 60s; estabilidade de quadril." },
         { id: "rh_d4_e5", name: "Face Pull ou Crucifixo Inverso", sets: 3, reps: "15", focus: false, video: "videos/face_pull.mp4", tip: "Descanso 60s; rotação externa e postura." }
       ]
@@ -618,11 +618,101 @@ const WORKOUT_DATA = {
       tagLabel: "Full Body E",
       title: "Dia 5 • Full Body E (Fechamento: 15–20 min Zona 2)",
       exercises: [
-        { id: "rh_d5_e1", name: "Cadeira Flexora", sets: 3, reps: "12–15", focus: true, video: "videos/mesa_flexora.mp4", tip: "Descanso 75s; excêntrica limpa." },
+        { id: "rh_d5_e1", name: "Cadeira Flexora", sets: 3, reps: "12–15", focus: true, video: "videos/cadeira_flexora.mp4", tip: "Descanso 75s; excêntrica limpa." },
         { id: "rh_d5_e2", name: "Remada Unilateral (Serrote ou Apoiada)", sets: 3, reps: "10–12", focus: false, video: "videos/remada_serrote.mp4", tip: "Descanso 90s; sem girar o tronco." },
         { id: "rh_d5_e3", name: "Supino Inclinado com Halteres", sets: 3, reps: "10–12", focus: false, video: "videos/supino_inclinado_halteres.mp4", tip: "2–3 séries; descanso 90s; margem de segurança." },
         { id: "rh_d5_e4", name: "Panturrilha em Pé ou Sentado", sets: 4, reps: "12–15", focus: false, video: "videos/gemeos_em_pe.mp4", tip: "3–4 séries; descanso 60s; alongue na base." },
         { id: "rh_d5_e5", name: "Bi-set Leve (Rosca + Tríceps na Polia)", sets: 3, reps: "12", focus: false, video: "videos/biset_rosca+triceps_polia.mp4", tip: "2–3 séries; descanso 75–90s após a dupla." }
+      ]
+    }
+  ],
+    calistenia_corrida_retorno: [
+    {
+      id: 'cal_corr_d1',
+      shortName: 'Dia 1 • A + Z2',
+      tagLabel: 'Vetor 1 + 2',
+      title: 'Dia 1 • Treino A (Força) + Corrida Zona 2',
+      exercises: [
+        { id: 'cal_d1_e1', name: 'Aquecimento (Círculos Ombro, Agach. Pausa 2x8, Cat-Cow)', sets: 1, reps: '3–4 min', focus: false, video: 'videos/aquec_calistenia_1.mp4', tip: 'Vetor 1 • Preparação articular rápida.' },
+        { id: 'cal_d1_e2', name: 'Flexão de Braço (Inclinação / Pés Elevados)', sets: 4, reps: '8–15', focus: true, video: '', tip: 'Vetor 1 (Empurrar) • RIR 1–2, descanso 75–90s.' },
+        { id: 'cal_d1_e3', name: 'Agachamento Búlgaro (Sofá / Cadeira)', sets: 3, reps: '8–12/perna', focus: true, video: '', tip: 'Vetor 1 (Quadríceps) • Descida 2–3s, descanso 90s.' },
+        { id: 'cal_d1_e4', name: 'Pike Push-up (Ombros)', sets: 3, reps: '6–12', focus: false, video: '', tip: 'Vetor 1 (Empurrar) • Descanso 75s.' },
+        { id: 'cal_d1_e5', name: 'Afundo Reverso Alternado', sets: 3, reps: '10/perna', focus: false, video: '', tip: 'Vetor 1 (Quadríceps) • Descanso 75s.' },
+        { id: 'cal_d1_e6', name: 'Prancha com Deslocamento / Anti-Rotação', sets: 3, reps: '30–45s', focus: false, video: '', tip: 'Vetor 1 (Core) • Descanso 60s.' },
+        { id: 'cal_d1_e7', name: 'Corrida Zona 2 (Trote Leve / 2–3m Trote + 1–2m Caminhada)', sets: 1, reps: '20–25 min', focus: true, video: '', tip: 'Vetor 2 (Condicionamento) • Conversa possível; recuo pós-virose.' }
+      ]
+    },
+    {
+      id: 'cal_corr_d2',
+      shortName: 'Dia 2 • B + Z2',
+      tagLabel: 'Vetor 1 + 2',
+      title: 'Dia 2 • Treino B (Força) + Corrida Zona 2',
+      exercises: [
+        { id: 'cal_d2_e1', name: 'Aquecimento (Abertura Torácica, Good Morning 2x10, Posterior)', sets: 1, reps: '3–4 min', focus: false, video: '', tip: 'Vetor 1 • Mobilidade prévia.' },
+        { id: 'cal_d2_e2', name: 'Stiff Unilateral (Peso Corporal ou Mochila)', sets: 3, reps: '8–12/perna', focus: true, video: '', tip: 'Vetor 1 (Posterior) • Descanso 75–90s.' },
+        { id: 'cal_d2_e3', name: 'Remada Deitada sob Mesa / Toalha', sets: 4, reps: '8–12', focus: true, video: '', tip: 'Vetor 1 (Puxar/Pegada) • Descanso 90s.' },
+        { id: 'cal_d2_e4', name: 'Elevação Pélvica Unilateral (Pausa 2s)', sets: 3, reps: '12–15/perna', focus: false, video: '', tip: 'Vetor 1 (Posterior/Glúteo) • Descanso 60s.' },
+        { id: 'cal_d2_e5', name: 'Superman / Y-T-W no Chão', sets: 3, reps: '12–15', focus: false, video: 'videos/aquec_posterior_ombro.mp4', tip: 'Vetor 1 (Postura) • Descanso 60s.' },
+        { id: 'cal_d2_e6', name: 'Hollow Body Hold ou Elevação de Pernas', sets: 3, reps: '10–15 (25–35s)', focus: false, video: '', tip: 'Vetor 1 (Core) • Descanso 60s.' },
+        { id: 'cal_d2_e7', name: 'Corrida Zona 2 (Ritmo Estável)', sets: 1, reps: '20–25 min', focus: true, video: '', tip: 'Vetor 2 (Condicionamento) • Manter fala confortável.' }
+      ]
+    },
+    {
+      id: 'cal_corr_d3',
+      shortName: 'Dia 3 • Base + Mob',
+      tagLabel: 'Vetor 2',
+      title: 'Dia 3 • Corrida Base + Mobilidade (Sem Força)',
+      exercises: [
+        { id: 'cal_d3_e1', name: 'Mobilidade (Quadril 90/90, Torácica e Ombros)', sets: 1, reps: '8–10 min', focus: true, video: 'videos/aquec_balanco_perna.mp4', tip: 'Vetor 2 (Mobilidade) • Base para Jiu-Jítsu.' },
+        { id: 'cal_d3_e2', name: 'Corrida Zona 2 / 10–15m Caminhada', sets: 1, reps: '25–35 min', focus: true, video: '', tip: 'Vetor 2 (Condicionamento) • Ajustar pelo tatame.' }
+      ]
+    },
+    {
+      id: 'cal_corr_d4',
+      shortName: 'Dia 4 • A + Z2',
+      tagLabel: 'Vetor 1 + 2',
+      title: 'Dia 4 • Treino A (Retorno) + Corrida Zona 2',
+      exercises: [
+        { id: 'cal_d4_e1', name: 'Aquecimento (Círculos Ombro, Agach. Pausa 2x8, Cat-Cow)', sets: 1, reps: '3–4 min', focus: false, video: '', tip: 'Vetor 1 • Mesmo protocolo do Dia 1.' },
+        { id: 'cal_d4_e2', name: 'Flexão de Braço (Inclinação / Pés Elevados)', sets: 4, reps: '8–15', focus: true, video: '', tip: 'Vetor 1 • RIR 1–2, descanso 75–90s.' },
+        { id: 'cal_d4_e3', name: 'Agachamento Búlgaro (Sofá / Cadeira)', sets: 3, reps: '8–12/perna', focus: true, video: '', tip: 'Vetor 1 • Descida 2–3s, descanso 90s.' },
+        { id: 'cal_d4_e4', name: 'Pike Push-up (Ombros)', sets: 3, reps: '6–12', focus: false, video: '', tip: 'Vetor 1 • Descanso 75s.' },
+        { id: 'cal_d4_e5', name: 'Afundo Reverso Alternado', sets: 3, reps: '10/perna', focus: false, video: '', tip: 'Vetor 1 • Descanso 75s.' },
+        { id: 'cal_d4_e6', name: 'Prancha com Deslocamento / Anti-Rotação', sets: 3, reps: '30–45s', focus: false, video: '', tip: 'Vetor 1 • Descanso 60s.' },
+        { id: 'cal_d4_e7', name: 'Corrida Zona 2 (Ajustar pelo Turno / Tatame)', sets: 1, reps: '15–25 min', focus: true, video: '', tip: 'Vetor 2 • Reduzir em fadiga alta.' }
+      ]
+    },
+    {
+      id: 'cal_corr_d5',
+      shortName: 'Dia 5 • B + Z2',
+      tagLabel: 'Vetor 1 + 2',
+      title: 'Dia 5 • Treino B (Retorno) + Corrida/Técnica',
+      exercises: [
+        { id: 'cal_d5_e1', name: 'Aquecimento (Abertura Torácica, Good Morning 2x10, Posterior)', sets: 1, reps: '3–4 min', focus: false, video: '', tip: 'Vetor 1 • Mesmo protocolo do Dia 2.' },
+        { id: 'cal_d5_e2', name: 'Stiff Unilateral (Peso Corporal ou Mochila)', sets: 3, reps: '8–12/perna', focus: true, video: '', tip: 'Vetor 1 • Descanso 75–90s.' },
+        { id: 'cal_d5_e3', name: 'Remada Deitada sob Mesa / Toalha', sets: 4, reps: '8–12', focus: true, video: '', tip: 'Vetor 1 • Descanso 90s.' },
+        { id: 'cal_d5_e4', name: 'Elevação Pélvica Unilateral (Pausa 2s)', sets: 3, reps: '12–15/perna', focus: false, video: '', tip: 'Vetor 1 • Descanso 60s.' },
+        { id: 'cal_d5_e5', name: 'Superman / Y-T-W no Chão', sets: 3, reps: '12–15', focus: false, video: '', tip: 'Vetor 1 • Descanso 60s.' },
+        { id: 'cal_d5_e6', name: 'Hollow Body Hold ou Elevação de Pernas', sets: 3, reps: '10–15 (25–35s)', focus: false, video: '', tip: 'Vetor 1 • Descanso 60s.' },
+        { id: 'cal_d5_e7', name: 'Corrida Zona 2 ou Técnica Leve de Jiu-Jítsu / Caminhada', sets: 1, reps: '15–25 min', focus: true, video: '', tip: 'Vetor 2 • Sem rola exaustivo.' }
+      ]
+    },
+    {
+      id: 'cal_corr_d6',
+      shortName: 'Dia 6 • Mob / JJ',
+      tagLabel: 'Vetor 2',
+      title: 'Dia 6 • Mobilidade / Técnica Leve de Jiu-Jítsu',
+      exercises: [
+        { id: 'cal_d6_e1', name: 'Mobilidade + Deslocamentos / Técnica Leve', sets: 1, reps: '10 min', focus: true, video: 'videos/aquec_balanco_perna.mp4', tip: 'Vetor 2 • Sem rola exaustivo.' }
+      ]
+    },
+    {
+      id: 'cal_corr_d7',
+      shortName: 'Dia 7 • Descanso',
+      tagLabel: 'Recuperação',
+      title: 'Dia 7 • Descanso Total',
+      exercises: [
+        { id: 'cal_d7_e1', name: 'Recuperação Completa (Sono, Hidratação e Caminhada Livre)', sets: 1, reps: 'Livre', focus: false, video: '', tip: 'Sem força e sem corrida.' }
       ]
     }
   ],
@@ -710,6 +800,16 @@ const DEFAULT_ROUTINES = [
     goalFocus: 'Reabilitação',
     muscleFocus: 'Corpo todo',
     days: WORKOUT_DATA.rehab_5,
+    fromCode: true
+  },
+      {
+    id: 'routine_calistenia_corrida',
+    name: 'Calistenia + Corrida (Retorno 15–30d)',
+    alwaysActive: true,
+    isBuiltIn: true,
+    goalFocus: 'Condicionamento',
+    muscleFocus: 'Corpo todo',
+    days: WORKOUT_DATA.calistenia_corrida_retorno,
     fromCode: true
   },
 // Rotinas de aquecimento,alongamentos e mobilidade//
