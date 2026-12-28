@@ -38,6 +38,12 @@ const MEUS_APPS = [
         categoria: "produtividade", // ou "projetos"
         arquivo:"Simula concursos/Simula.html"
     },
+    {
+        titulo: "Planner de estudos músicais",
+        descricao:"App para manter um cronograma de estudos e prática de instrumentos musicais ",
+        categoria: "produtividade", // ou "projetos"
+        arquivo:"Estudos musicais/Música_app.html"
+    },
 ];
 
 // ==========================================
