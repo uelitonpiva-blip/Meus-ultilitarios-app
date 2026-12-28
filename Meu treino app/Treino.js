@@ -805,13 +805,13 @@ const DEFAULT_ROUTINES = [
       {
     id: 'routine_calistenia_corrida',
     name: 'Calistenia + Corrida (Retorno 15–30d)',
-    alwaysActive: true,
     isBuiltIn: true,
     goalFocus: 'Reabilitação',
     muscleFocus: 'Corpo todo',
     days: WORKOUT_DATA.calistenia_corrida_retorno,
     fromCode: true
   },
+  
 // Rotinas de aquecimento,alongamentos e mobilidade//
     {
     id: 'routine_warmup',
