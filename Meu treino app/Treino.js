@@ -716,6 +716,71 @@ const WORKOUT_DATA = {
       ]
     }
   ],
+    taf_hibrido_5d: [
+    {
+      id: 'taf_d1',
+      shortName: 'Dia 1 • Sup + Z2',
+      tagLabel: 'TAF • Força',
+      title: 'Dia 1 • Superior + Base de Barra/Flexão',
+      exercises: [
+        { id: 'taf_d1_e1', name: 'Barra Fixa (Pronada ou Supinada • Edital)', sets: 4, reps: 'RIR 1 (apoio se preciso)', focus: true, video: '', tip: '4–5 séries, 1 rep na reserva, descanso 2 min.' },
+        { id: 'taf_d1_e2', name: 'Supino Inclinado (Halteres ou Máquina)', sets: 4, reps: '6–10', focus: true, video: '', tip: 'RIR 1, descanso 90–120s.' },
+        { id: 'taf_d1_e3', name: 'Remada Baixa ou Apoiada', sets: 4, reps: '8–12', focus: false, video: 'videos/aquec_remada_leve.mp4', tip: 'Descanso 90s.' },
+        { id: 'taf_d1_e4', name: 'Flexão de Braço (Ritmo de Prova)', sets: 3, reps: '75–85% máx.', focus: true, video: '', tip: 'Amplitude completa, descanso 90s.' },
+        { id: 'taf_d1_e5', name: 'Elevação Lateral (Halteres ou Polia)', sets: 4, reps: '12–15', focus: false, video: 'videos/aquec_elevacao_lateral.mp4', tip: 'Última série até falha limpa, descanso 60–75s.' },
+        { id: 'taf_d1_e6', name: 'Fechamento • Corrida Zona 2', sets: 1, reps: '15–20 min', focus: false, video: '', tip: 'Opcional em dia de tatame intenso.' }
+      ]
+    },
+    {
+      id: 'taf_d2',
+      shortName: 'Dia 2 • Z2 + Abd',
+      tagLabel: 'TAF • Base',
+      title: 'Dia 2 • Base Aeróbica + Abdominal TAF',
+      exercises: [
+        { id: 'taf_d2_e1', name: 'Aquecimento (Trote Leve + Quadril/Torácica)', sets: 1, reps: '5 min', focus: false, video: 'videos/aquec_balanco_perna.mp4', tip: 'Mobilidade articular antes da corrida.' },
+        { id: 'taf_d2_e2', name: 'Corrida Contínua (Zona 2 → Progressivo 5 min)', sets: 1, reps: '25–35 min', focus: true, video: '', tip: 'Base aeróbica e fechamento progressivo.' },
+        { id: 'taf_d2_e3', name: 'Abdominal Remador / Supra (Padrão TAF)', sets: 5, reps: '45s / 30s desc.', focus: true, video: 'videos/aquec_ponte_core.mp4', tip: '4–5 blocos contando repetições válidas.' }
+      ]
+    },
+    {
+      id: 'taf_d3',
+      shortName: 'Dia 3 • Inferiores',
+      tagLabel: 'TAF • Força',
+      title: 'Dia 3 • Inferiores (Força + Estabilidade)',
+      exercises: [
+        { id: 'taf_d3_e1', name: 'Agachamento (Hack, Smith ou Livre)', sets: 4, reps: '6–10', focus: true, video: 'videos/aquec_agachamento_livre.mp4', tip: 'RIR 1, descanso 2–3 min.' },
+        { id: 'taf_d3_e2', name: 'Leg Press 45°', sets: 4, reps: '10–12', focus: true, video: '', tip: 'Descanso 90–120s.' },
+        { id: 'taf_d3_e3', name: 'Levantamento Terra Romeno (Stiff)', sets: 4, reps: '8–10', focus: true, video: '', tip: 'RIR 1, descanso 2 min.' },
+        { id: 'taf_d3_e4', name: 'Mesa ou Cadeira Flexora', sets: 4, reps: '10–15', focus: false, video: '', tip: 'Última série até falha limpa, descanso 75s.' },
+        { id: 'taf_d3_e5', name: 'Panturrilha em Pé', sets: 4, reps: '12–15', focus: false, video: '', tip: 'Descanso 60s.' },
+        { id: 'taf_d3_e6', name: 'Prancha / Anti-Rotação', sets: 3, reps: '40–60s', focus: false, video: 'videos/aquec_ponte_core.mp4', tip: 'Descanso 60s.' }
+      ]
+    },
+    {
+      id: 'taf_d4',
+      shortName: 'Dia 4 • Tiros TAF',
+      tagLabel: 'TAF • Pista',
+      title: 'Dia 4 • Intervalado de Pista (Ritmo de Prova)',
+      exercises: [
+        { id: 'taf_d4_e1', name: 'Aquecimento (Trote Leve + Educativos)', sets: 1, reps: '8 min', focus: false, video: 'videos/aquec_balanco_perna.mp4', tip: 'Educativos de passada antes dos tiros.' },
+        { id: 'taf_d4_e2', name: 'Intervalado (400m ou 1–2 min Ritmo Alvo)', sets: 7, reps: '6–8 tiros (60–90s)', focus: true, video: '', tip: 'Caminhada/trote leve entre tiros.' },
+        { id: 'taf_d4_e3', name: 'Desaquecimento (Caminhada Leve)', sets: 1, reps: '5 min', focus: false, video: '', tip: 'Redução gradual da frequência.' }
+      ]
+    },
+    {
+      id: 'taf_d5',
+      shortName: 'Dia 5 • Circuito',
+      tagLabel: 'TAF • Híbrido',
+      title: 'Dia 5 • Circuito Híbrido TAF + Acabamento',
+      exercises: [
+        { id: 'taf_d5_e1', name: 'Circuito • Barra Fixa (Volume Controlado)', sets: 4, reps: '75–90s/volta', focus: true, video: '', tip: 'Evita estourar antebraço antes do Jiu-Jítsu.' },
+        { id: 'taf_d5_e2', name: 'Circuito • Flexão de Braço (Bloqueio)', sets: 4, reps: '75–90s/volta', focus: true, video: '', tip: 'Qualidade e bloqueio completo de cotovelo.' },
+        { id: 'taf_d5_e3', name: 'Circuito • Abdominal Cronometrado', sets: 4, reps: '75–90s/volta', focus: false, video: 'videos/aquec_ponte_core.mp4', tip: 'Ritmo de prova.' },
+        { id: 'taf_d5_e4', name: 'Circuito • Face Pull ou Remada Invertida', sets: 4, reps: '12–15', focus: false, video: 'videos/aquec_posterior_ombro.mp4', tip: 'Pausa 75–90s entre voltas do circuito.' },
+        { id: 'taf_d5_e5', name: 'Fechamento • Corrida Zona 2', sets: 1, reps: '15–20 min', focus: false, video: '', tip: 'Acabamento aeróbico leve.' }
+      ]
+    }
+  ],
 };
 
 const CARDIO_MODALITIES = [
@@ -811,6 +876,16 @@ const DEFAULT_ROUTINES = [
     days: WORKOUT_DATA.calistenia_corrida_retorno,
     fromCode: true
   },
+      {
+    id: 'routine_taf_hibrido',
+    name: 'TAF Híbrido • Força + Corrida (5 Dias)',
+    isBuiltIn: true,
+    goalFocus: 'Condicionamento',
+    muscleFocus: 'Corpo todo',
+    days: WORKOUT_DATA.taf_hibrido_5d,
+    fromCode: true
+  },
+
   
 // Rotinas de aquecimento,alongamentos e mobilidade//
     {
