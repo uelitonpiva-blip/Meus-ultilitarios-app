@@ -3918,4 +3918,99 @@ function renderCustomRoutinesTab() {
   }).join('');
 }
 
-window.addEventListener('DOMContentLoaded', init);
+(() => {
+  const SUPABASE_URL = 'https://wksrpotkbipmqkcvcqct.supabase.co';
+  const SUPABASE__KEY = 'sb_publishable_pTuhK_APadGgNjLFlNrjlQ_Je5ZRphl';
+  const ROW_ID = 'ueliton_treino_main';
+
+  const sb = (window.supabase && SUPABASE_URL.includes('supabase.co'))
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE__KEY)
+    : null;
+
+  function snapshotLocal() {
+    const allRoutines = JSON.parse(localStorage.getItem('recomp_all_routines') || '{}');
+    const state = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k.startsWith('backup_treino_')) state[k] = localStorage.getItem(k);
+    }
+    return { allRoutines, state, updatedAt: new Date().toISOString() };
+  }
+
+  function aplicarNoLocal(payload) {
+    if (!payload || typeof payload !== 'object') return;
+    localStorage.setItem('backup_treino_' + Date.now(), JSON.stringify(snapshotLocal()));
+
+    if (payload.state && typeof payload.state === 'object') {
+      Object.entries(payload.state).forEach(([k, v]) => {
+        if (typeof v === 'string') localStorage.setItem(k, v);
+      });
+    }
+
+    if (payload.allRoutines && typeof payload.allRoutines === 'object') {
+      const atual = JSON.parse(localStorage.getItem('recomp_all_routines') || '{}');
+      const mesclado = { ...atual, ...payload.allRoutines };
+      if (mesclado.routine_calistenia_corrida) {
+        mesclado.routine_calistenia_corrida.alwaysActive = true;
+      }
+      localStorage.setItem('recomp_all_routines', JSON.stringify(mesclado));
+    }
+  }
+
+  window.syncTreinoPull = async function syncTreinoPull() {
+    if (!sb) return null;
+    const { data, error } = await sb
+      .from('treino_estado')
+      .select('payload, updated_at')
+      .eq('id', ROW_ID)
+      .maybeSingle();
+
+    if (error) {
+      console.warn('[Supabase pull]', error.message);
+      return null;
+    }
+    if (data?.payload) {
+      aplicarNoLocal(data.payload);
+      if (typeof window.renderApp === 'function') window.renderApp();
+    }
+    return data?.payload || null;
+  };
+
+  window.syncTreinoPush = async function syncTreinoPush() {
+    if (!sb) return false;
+    const payload = snapshotLocal();
+    const { error } = await sb
+      .from('treino_estado')
+      .upsert({ id: ROW_ID, payload, updated_at: payload.updatedAt }, { onConflict: 'id' });
+
+    if (error) {
+      console.warn('[Supabase push]', error.message);
+      return false;
+    }
+    return true;
+  };
+
+  // Engancha no fluxo existente sem quebrar o localStorage
+  const originalSaveState = window.saveState;
+  window.saveState = function wrappedSaveState(...args) {
+    let res;
+    if (typeof originalSaveState === 'function') {
+      res = originalSaveState.apply(this, args);
+    }
+    window.syncTreinoPush();
+    return res;
+  };
+
+  })();
+
+window.addEventListener('DOMContentLoaded', async () => {
+  if (typeof init === 'function') {
+    await init();
+  } else if (typeof window.init === 'function') {
+    await window.init();
+  }
+
+  if (typeof window.syncTreinoPull === 'function') {
+    await window.syncTreinoPull();
+  }
+});
