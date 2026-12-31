@@ -1,8 +1,76 @@
 // ==========================================
 // 1. CONFIGURAÇÃO DE CREDENCIAIS E APPS
 // ==========================================
-const USUARIO_CORRETO = "Junio967";
-const SENHA_CORRETA = "34053988tt";
+//const USUARIO_CORRETO = "Junio967";
+//const SENHA_CORRETA = "34053988tt";
+
+const SUPABASE_URL = 'https://ifwdgiuvfmzvwgvmmspw.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_Z5V2HBQzCfUfeXFgLA7QKQ_DRhL9sTQ';
+
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const loginScreen = document.getElementById('login-screen');
+const dashboardScreen = document.getElementById('dashboard-screen');
+const usernameInput = document.getElementById('username');
+const passwordInput = document.getElementById('password');
+const btnLogin = document.getElementById('btn-login');
+const btnLogout = document.getElementById('btn-logout');
+const errorMsg = document.getElementById('error-msg');
+const togglePasswordBtn = document.getElementById('toggle-password');
+
+function alternarTelas(autenticado) {
+    loginScreen.style.display = autenticado ? 'none' : 'flex';
+    dashboardScreen.style.display = autenticado ? 'flex' : 'none';
+}
+
+async function realizarLogin() {
+    errorMsg.style.display = 'none';
+    const email = usernameInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!email || !password) {
+        errorMsg.textContent = 'Preencha e-mail e senha.';
+        errorMsg.style.display = 'block';
+        return;
+    }
+
+    btnLogin.disabled = true;
+    const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    btnLogin.disabled = false;
+
+    if (error) {
+        errorMsg.textContent = 'E-mail ou senha incorretos!';
+        errorMsg.style.display = 'block';
+        return;
+    }
+
+    passwordInput.value = '';
+    alternarTelas(true);
+    inicializarDashboard()
+}
+
+function inicializarDashboard() {
+    const abaAtiva = document.querySelector('.tab-btn.active')?.dataset.category || 'todos';
+    if (typeof renderizarApps === 'function') {
+        renderizarApps(abaAtiva);
+    } else if (typeof renderApps === 'function') {
+        renderApps(abaAtiva);
+    } else {
+        document.querySelector('.tab-btn')?.click();
+    }
+}
+
+btnLogin.addEventListener('click', realizarLogin);
+
+btnLogout.addEventListener('click', async () => {
+    await supabaseClient.auth.signOut();
+    alternarTelas(false);
+});
+
+supabaseClient.auth.onAuthStateChange((_event, session) => {
+    alternarTelas(Boolean(session));
+    inicializarDashboard()
+});
 
 // Lista vazia por enquanto. Quando criar novos apps, basta adicionar objetos aqui dentro:
 // Exemplo:
@@ -48,44 +116,15 @@ const MEUS_APPS = [
 
 // ==========================================
 // 2. REFERÊNCIAS AOS ELEMENTOS DA TELA
-// ==========================================
-const loginScreen = document.getElementById("login-screen");
-const dashboardScreen = document.getElementById("dashboard-screen");
-const inputUser = document.getElementById("username");
-const inputPass = document.getElementById("password");
-const errorMsg = document.getElementById("error-msg");
-const btnLogin = document.getElementById("btn-login");
-const btnLogout = document.getElementById("btn-logout");
+// =========================================
 const tabButtons = document.querySelectorAll(".tab-btn");
 const tituloAba = document.getElementById("titulo-aba");
 const appsContainer = document.getElementById("apps-container");
 
-// ==========================================
-// 3. LÓGICA DE AUTENTICAÇÃO
-// ==========================================
-function verificarLogin() {
-    const userDigitado = inputUser.value.trim();
-    const passDigitada = inputPass.value.trim();
-
-    if (userDigitado === USUARIO_CORRETO && passDigitada === SENHA_CORRETA) {
-        sessionStorage.setItem("logado", "true");
-        errorMsg.style.display = "none";
-        mostrarPainel();
-    } else {
-        errorMsg.style.display = "block";
-    }
-}
-
-function mostrarPainel() {
-    loginScreen.style.display = "none";
-    dashboardScreen.style.display = "flex";
-    renderizarApps("todos");
-}
-
 function fazerLogout() {
     sessionStorage.removeItem("logado");
-    inputUser.value = "";
-    inputPass.value = "";
+    usernameInput.value = "";
+    usernameInput.value = "";
     dashboardScreen.style.display = "none";
     loginScreen.style.display = "flex";
 }
@@ -137,12 +176,12 @@ function renderizarApps(categoriaSelecionada) {
 // ==========================================
 // 5. EVENTOS DE CLIQUE E TECLADO
 // ==========================================
-btnLogin.addEventListener("click", verificarLogin);
+btnLogin.addEventListener("click", realizarLogin);
 btnLogout.addEventListener("click", fazerLogout);
 
-inputPass.addEventListener("keypress", function(event) {
+passwordInput.addEventListener("keypress", function(event) {
     if (event.key === "Enter") {
-        verificarLogin();
+        realizarLogin();
     }
 });
 
@@ -159,8 +198,6 @@ tabButtons.forEach(botao => {
     });
 });
 
-const passwordInput = document.getElementById("password");
-const togglePasswordBtn = document.getElementById("toggle-password");
 
 if (passwordInput && togglePasswordBtn) {
   togglePasswordBtn.addEventListener("click", () => {
